@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyAI — Your multilingual AI assistant</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#182235;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+header{height:68px;background:#fff;border-bottom:1px solid #e7eaf0;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1050px)/2))}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px;color:#2867df}.tag{font-size:12px;color:#718096}
+main{width:min(900px,calc(100% - 28px));margin:38px auto;display:flex;flex-direction:column;flex:1}
+h1{text-align:center;font-size:30px;margin:10px 0 8px}.sub{text-align:center;color:#68758a;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e4e9f1;border-radius:18px;box-shadow:0 8px 30px #1b31500b;display:flex;flex-direction:column;min-height:480px;overflow:hidden}
+.toolbar{padding:14px 18px;border-bottom:1px solid #edf0f5;display:flex;align-items:center;justify-content:space-between;gap:12px}
+select{border:1px solid #dce2ec;border-radius:10px;padding:9px 12px;background:#fff;color:#243047;font-size:14px}
+.status{font-size:12px;color:#16834a}.messages{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1;overflow:auto}
+.msg{max-width:82%;padding:13px 15px;border-radius:15px;line-height:1.5;white-space:pre-wrap}
+.bot{background:#f0f4fb;align-self:flex-start}.user{background:#2867df;color:#fff;align-self:flex-end}
+.composer{padding:15px;border-top:1px solid #edf0f5;display:flex;gap:10px}
+textarea{resize:vertical;min-height:48px;max-height:130px;flex:1;border:1px solid #dce2ec;border-radius:12px;padding:13px;font:inherit;outline:none}
+textarea:focus,select:focus{border-color:#7ca2f4}
+button{border:0;border-radius:12px;background:#2867df;color:#fff;padding:0 20px;font-weight:700;cursor:pointer}
+button:hover{background:#1e54bd}button:disabled{opacity:.55;cursor:wait}
+.note{text-align:center;font-size:12px;color:#7a8597;margin:14px 0}
+footer{text-align:center;padding:18px;color:#8a94a5;font-size:12px}
+@media(max-width:560px){main{margin:20px auto}.panel{min-height:65vh}.msg{max-width:94%}.toolbar{align-items:flex-start;flex-direction:column}button{padding:0 15px}}
+</style>
+</head>
+<body>
+<header><div class="logo">MyAI</div><div class="tag">Your multilingual AI assistant</div></header>
+<main>
+<h1>Саволингизни беринг</h1>
+<p class="sub">Беш тилда мулоқот қилинг, ўрганинг ва янги нарсаларни билиб олинг.</p>
+<section class="panel">
+<div class="toolbar">
+<label for="language">Жавоб тили:
+<select id="language">
+<option value="Uzbek">🇺🇿 Ўзбекча</option>
+<option value="Russian">🇷🇺 Русский</option>
+<option value="English">🇬🇧 English</option>
+<option value="German">🇩🇪 Deutsch</option>
+<option value="Italian">🇮🇹 Italiano</option>
+</select></label>
+<span class="status">● MyAI тайёр</span>
+</div>
+<div class="messages" id="messages" aria-live="polite">
+<div class="msg bot">Салом! Мен MyAI — кўп тилли AI ёрдамчиман. Саволингизни ёзинг. Ҳозирча бу биринчи кўриниш; AI жавобларини ишлатиш учун сервер ва AI API уланиши керак.</div>
+</div>
+<form class="composer" id="form">
+<textarea id="prompt" placeholder="Саволингизни ёзинг..." required></textarea>
+<button id="send" type="submit">Юбориш</button>
+</form>
+</section>
+<p class="note">MyAI ҳозирча намойиш версияси. Ҳақиқий AI жавоблари сервер улангандан кейин ишлайди.</p>
+</main>
+<footer>© 2026 MyAI</footer>
+<script>
+const form=document.getElementById('form'), input=document.getElementById('prompt'), messages=document.getElementById('messages');
+form.addEventListener('submit',e=>{
+ e.preventDefault(); const value=input.value.trim(); if(!value)return;
+ const user=document.createElement('div'); user.className='msg user'; user.textContent=value; messages.appendChild(user);
+ const reply=document.createElement('div'); reply.className='msg bot';
+ reply.textContent='Савол қабул қилинди. Ҳақиқий AI жавобини олиш учун MyAI серверига AI API улаш керак.';
+ messages.appendChild(reply); input.value=''; messages.scrollTop=messages.scrollHeight;
+});
+</script>
+</body>
+</html>
